@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="robot8">
+  <option timestep="0.001" integrator="implicitfast" gravity="0 0 -9.81" />
+  <visual>
+    <global offwidth="1280" offheight="1024" />
+    <quality shadowsize="4096" />
+  </visual>
+  <compiler angle="radian" meshdir="meshes" />
+  <asset>
+    <mesh name="base_link" file="base_link.STL" />
+    <mesh name="lower_thigh_L" file="lower_thigh_L.STL" />
+    <mesh name="shin_L" file="shin_L.STL" />
+    <mesh name="wheel_L" file="wheel_L.STL" />
+    <mesh name="upper_link_L" file="upper_link_L.STL" />
+    <mesh name="lower_thigh_R" file="lower_thigh_R.STL" />
+    <mesh name="shin_R" file="shin_R.STL" />
+    <mesh name="wheel_R" file="wheel_R.STL" />
+    <mesh name="upper_link_R" file="upper_link_R.STL" />
+    <texture name="grid_tex" type="2d" builtin="checker" rgb1="0.2 0.25 0.3" rgb2="0.3 0.35 0.4" width="512" height="512" />
+    <material name="grid_mat" texture="grid_tex" texrepeat="10 10" reflectance="0.1" />
+  </asset>
+  <worldbody>
+    <body name="base_link" pos="0 0 0.167720">
+      <inertial pos="-0.0024236 0.0035532 -0.0005714" mass="0.5" fullinertia="3.32980000e-04 2.62460000e-04 4.76010000e-04 1.28790000e-08 -9.55620000e-06 -1.12850000e-06" />
+      <joint name="root_free" type="free" limited="false" actuatorfrclimited="false" />
+      <geom quat="0.707107 -0.707107 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="base_link" />
+      <geom quat="0.707107 -0.707107 0 0" type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="base_link" />
+      <body name="upper_link_R" pos="-0.070678 -0.056958 0.032993" quat="0.200874 0.200875 0.677972 -0.677977">
+        <inertial pos="-0.0024236 0.0005714 0.0035532" quat="0.730191 0.00212137 -0.00161749 0.683238" mass="0.03" diaginertia="0.000476652 0.000332344 0.000262454" />
+        <joint name="upper_hip_R" pos="0 0 0" axis="0 0 1" limited="true" stiffness="0" damping="0.001" range="-0.1152 1.0932" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="upper_link_R" />
+        <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="upper_link_R" />
+        <site name="pin_upper_R" pos="0.077440 0.000000 0.007658" size="0.005" rgba="1 0 0 1" />
+      </body>
+      <body name="lower_thigh_L" pos="0.0013196 0.062842 0.00099516" quat="0.120498 -0.120498 0.696764 0.696764">
+        <inertial pos="0.027001 0.0046016 0.0094934" quat="-0.0163146 0.707749 0.0182252 0.70604" mass="0.03" diaginertia="5.88394e-05 5.29205e-05 6.56856e-06" />
+        <joint name="hip_L" pos="0 0 0" axis="0 0 1" range="-0.7500 0.1900" limited="true" stiffness="0" damping="0.05" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="lower_thigh_L" />
+        <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="lower_thigh_L" />
+        <body name="shin_L" pos="0.099994 0 0.0045043" quat="0.92633 0 0 -0.376713">
+          <inertial pos="6.2483e-06 -0.071875 0.0045125" quat="0.529898 0.468204 -0.468221 0.52987" mass="0.304" diaginertia="0.000387461 0.00036763 8.32251e-05" />
+          <joint name="knee_L" pos="0 0 0" axis="0 0 -1" limited="true" stiffness="0" damping="0.001" range="-1.3971 0.1279" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="shin_L" />
+          <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="shin_L" />
+          <body name="wheel_L" pos="0 -0.089996 0.016996" quat="0.529063 0 0 -0.848582">
+            <inertial pos="-2.3764e-09 -1.2467e-08 0.017342" quat="0.5 0.5 -0.5 0.5" mass="0.044" diaginertia="0.00017113 0.00010075 9.9913e-05" />
+            <joint name="wheel_L_j" pos="0 0 0" axis="0 0 1" limited="false" stiffness="0" damping="0.002" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="wheel_L" />
+            <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="wheel_L" contype="0" conaffinity="0" />
+            <geom name="wheel_col_L" type="sphere" size="0.040000" pos="0 0 0" friction="1.2 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" rgba="0.1 0.9 0.2 0.25" group="3" />
+          </body>
+          <site name="pin_shin_L" pos="-0.002186 0.048685 0.004654" size="0.005" rgba="0 1 0 1" />
+        </body>
+      </body>
+      <body name="upper_link_L" pos="-0.070678 0.064342 0.032993" quat="0.200875 -0.200875 0.677974 0.677974">
+        <inertial pos="0.038719 0 0.0076584" quat="0 0.702879 0 0.711309" mass="0.03" diaginertia="1.42219e-05 1.3748e-05 7.92702e-07" />
+        <joint name="upper_hip_L" pos="0 0 0" axis="0 0 1" limited="true" stiffness="0" damping="0.001" range="-1.0931 0.1202" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="1 1 1 1" mesh="upper_link_L" />
+        <geom type="mesh" rgba="1 1 1 1" mesh="upper_link_L" />
+        <site name="pin_upper_L" pos="0.077440 0.000000 0.007658" size="0.005" rgba="1 0 0 1" />
+      </body>
+      <body name="lower_thigh_R" pos="0.0013196 -0.055458 0.00099516" quat="0.120498 -0.120498 0.696764 0.696764">
+        <inertial pos="0.027001 0.0046016 -0.0094934" quat="-0.0182252 0.70604 0.0163146 0.707749" mass="0.03" diaginertia="5.88394e-05 5.29205e-05 6.56856e-06" />
+        <joint name="hip_R" pos="0 0 0" axis="0 0 1" range="-0.7500 0.1900" limited="true" stiffness="0" damping="0.05" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="lower_thigh_R" />
+        <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="lower_thigh_R" />
+        <body name="shin_R" pos="0.1 0 -0.0045043" quat="-1.38375e-06 0.376714 0.92633 -3.4026e-06">
+          <inertial pos="6.2483e-06 -0.071875 0.0045125" quat="0.529898 0.468204 -0.468221 0.52987" mass="0.304" diaginertia="0.000387461 0.00036763 8.32251e-05" />
+          <joint name="knee_R" pos="0 0 0" axis="0 0 -1" limited="true" stiffness="0" damping="0.001" range="-0.1278 1.3972" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="shin_R" />
+          <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="shin_R" />
+          <body name="wheel_R" pos="0 -0.089996 0.016996" quat="0.84858 0 0 -0.529066">
+            <inertial pos="-2.3765e-09 -1.2468e-08 0.017342" quat="0.5 0.5 -0.5 0.5" mass="0.044" diaginertia="0.00017113 0.00010075 9.9913e-05" />
+            <joint name="wheel_R_j" pos="0 0 0" axis="0 0 1" limited="false" stiffness="0" damping="0.002" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="wheel_R" />
+            <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="wheel_R" contype="0" conaffinity="0" />
+            <geom name="wheel_col_R" type="sphere" size="0.040000" pos="0 0 0" friction="1.2 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" rgba="0.1 0.9 0.2 0.25" group="3" />
+          </body>
+          <site name="pin_shin_R" pos="0.002191 0.048681 0.004654" size="0.005" rgba="0 1 0 1" />
+        </body>
+      </body>
+      <site name="imu_site" pos="0 0 0" size="0.008" rgba="0 0.5 1 1" />
+    </body>
+    <light directional="true" pos="0 0 3" dir="0 0 -1" diffuse="0.8 0.8 0.8" />
+    <geom name="floor" type="plane" size="5 5 0.1" material="grid_mat" friction="1.0 0.005 0.0001" condim="3" />
+    <!-- robot8_inner: 2 bump mocap (hidden z=-1.0; env day troi len khi tap dia hinh) -->
+    <body name="bump_1" mocap="true" pos="0 0 -1.0" quat="0.9925 0 -0.1219 0">
+      <geom name="bump_1_geom" type="box" size="0.060 0.050 0.010" rgba="0.9 0.5 0.2 0.55" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    </body>
+    <body name="bump_2" mocap="true" pos="0 0 -1.0" quat="0.9925 0 -0.1219 0">
+      <geom name="bump_2_geom" type="box" size="0.060 0.050 0.010" rgba="0.9 0.5 0.2 0.55" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    </body>
+    <!-- S4: them bump_3, bump_4 (chuo so le) + ramp_1 (doc 9deg, dinh phang 0.7m) — mac dinh giau z=-1.0 -->
+    <body name="bump_3" mocap="true" pos="0 0 -1.0" quat="0.9925 0 -0.1219 0">
+      <geom name="bump_3_geom" type="box" size="0.060 0.050 0.010" rgba="0.9 0.5 0.2 0.55" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    </body>
+    <body name="bump_4" mocap="true" pos="0 0 -1.0" quat="0.9925 0 -0.1219 0">
+      <geom name="bump_4_geom" type="box" size="0.060 0.050 0.010" rgba="0.9 0.5 0.2 0.55" contype="1" conaffinity="1" friction="1.2 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    </body>
+    <!-- ramp_1: doc len 9deg dai 1.0m -> dinh phang 0.7m -> doc xuong 9deg dai 1.0m.
+         Body origin = mep truoc doc (x=0, z=0); +x la huong len doc. Geom nam trong he body. -->
+    <body name="ramp_1" mocap="true" pos="0 0 -1.0" quat="1 0 0 0">
+      <geom name="ramp_up" type="box" size="0.500 0.300 0.020" pos="0.496973 0 0.058463" quat="0.996917 0 -0.078459 0" rgba="0.55 0.62 0.72 0.85" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+      <geom name="ramp_top" type="box" size="0.350 0.300 0.020" pos="1.337688 0 0.136434" rgba="0.55 0.62 0.72 0.85" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+      <geom name="ramp_down" type="box" size="0.500 0.300 0.020" pos="2.178403 0 0.058463" quat="0.996917 0 0.078459 0" rgba="0.55 0.62 0.72 0.85" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    </body>
+    <!-- S4-v2: ramp_8deg (8deg) + ramp_7deg (7deg) — cung dinh phang 0.7m, dai doc 1.0m -->
+    <body name="ramp_8deg" mocap="true" pos="0 0 -1.0" quat="1 0 0 0">
+      <geom name="ramp8_up" type="box" size="0.500 0.300 0.020" pos="0.497917 0 0.049782" quat="0.997564 0 -0.069756 0" rgba="0.55 0.62 0.72 0.85" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+      <geom name="ramp8_top" type="box" size="0.350 0.300 0.020" pos="1.340268 0 0.119173" rgba="0.55 0.62 0.72 0.85" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+      <geom name="ramp8_down" type="box" size="0.500 0.300 0.020" pos="2.182619 0 0.049781" quat="0.997564 0 0.069756 0" rgba="0.55 0.62 0.72 0.85" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    </body>
+    <body name="ramp_7deg" mocap="true" pos="0 0 -1.0" quat="1 0 0 0">
+      <geom name="ramp7_up" type="box" size="0.500 0.300 0.020" pos="0.498710 0 0.041084" quat="0.998135 0 -0.061049 0" rgba="0.55 0.62 0.72 0.85" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+      <geom name="ramp7_top" type="box" size="0.350 0.300 0.020" pos="1.342546 0 0.101869" rgba="0.55 0.62 0.72 0.85" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+      <geom name="ramp7_down" type="box" size="0.500 0.300 0.020" pos="2.186382 0 0.041083" quat="0.998135 0 0.061049 0" rgba="0.55 0.62 0.72 0.85" contype="1" conaffinity="1" friction="1.0 0.005 0.0001" condim="3" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    </body>
+  </worldbody>
+  <equality>
+    <connect name="close_loop_L" site1="pin_upper_L" site2="pin_shin_L" solref="0.004 1" />
+    <connect name="close_loop_R" site1="pin_upper_R" site2="pin_shin_R" solref="0.004 1" />
+  </equality>
+  <contact>
+    <exclude body1="base_link" body2="lower_thigh_L" />
+    <exclude body1="base_link" body2="upper_link_L" />
+    <exclude body1="base_link" body2="shin_L" />
+    <exclude body1="lower_thigh_L" body2="shin_L" />
+    <exclude body1="lower_thigh_L" body2="upper_link_L" />
+    <exclude body1="upper_link_L" body2="shin_L" />
+    <exclude body1="shin_L" body2="wheel_L" />
+    <exclude body1="base_link" body2="lower_thigh_R" />
+    <exclude body1="base_link" body2="upper_link_R" />
+    <exclude body1="base_link" body2="shin_R" />
+    <exclude body1="lower_thigh_R" body2="shin_R" />
+    <exclude body1="lower_thigh_R" body2="upper_link_R" />
+    <exclude body1="upper_link_R" body2="shin_R" />
+    <exclude body1="shin_R" body2="wheel_R" />
+  </contact>
+  <actuator>
+    <position name="act_hip_L" joint="hip_L" kp="25.0" kv="0.5" ctrlrange="-0.7500 0.1900" forcerange="-2.5 2.5" />
+    <position name="act_hip_R" joint="hip_R" kp="25.0" kv="0.5" ctrlrange="-0.7500 0.1900" forcerange="-2.5 2.5" />
+    <velocity name="act_wheel_L" joint="wheel_L_j" kv="1.0" ctrlrange="-19.635 19.635" forcerange="-0.35 0.35" />
+    <velocity name="act_wheel_R" joint="wheel_R_j" kv="1.0" ctrlrange="-19.635 19.635" forcerange="-0.35 0.35" />
+  </actuator>
+  <sensor>
+    <framequat name="base_quat" objtype="site" objname="imu_site" />
+    <gyro name="imu_gyro" site="imu_site" />
+    <accelerometer name="imu_acc" site="imu_site" />
+    <jointpos name="hip_L_pos" joint="hip_L" />
+    <jointvel name="hip_L_vel" joint="hip_L" />
+    <jointvel name="wheel_L_vel" joint="wheel_L_j" />
+    <jointpos name="hip_R_pos" joint="hip_R" />
+    <jointvel name="hip_R_vel" joint="hip_R" />
+    <jointvel name="wheel_R_vel" joint="wheel_R_j" />
+  </sensor>
+  <statistic center="0 0 0.15" extent="0.35" />
+  <keyframe>
+    <key qpos="0.000000 0.000000 0.167720 1.000000 0.000000 0.000000 0.000000 0.318298 -0.272600 -0.418613 0.000000 -0.316966 -0.273664 0.420435 0.000000" ctrl="0 0 0 0" />
+  </keyframe>
+</mujoco>
+

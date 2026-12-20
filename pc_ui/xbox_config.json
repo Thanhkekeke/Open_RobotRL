@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "axes": {
+    "vx": {
+      "axis": "A2",
+      "sign": -1.0,
+      "center": -4,
+      "scale": 88
+    },
+    "yaw": {
+      "axis": "A3",
+      "sign": -1.0,
+      "center": -6,
+      "scale": 113
+    },
+    "h": {
+      "axis": "A6",
+      "sign": 1.0,
+      "center": -7,
+      "scale": 69
+    },
+    "roll": {
+      "axis": "A1",
+      "sign": -1.0,
+      "center": -5,
+      "scale": 142
+    }
+  },
+  "buttons": {
+    "vx_sens_up": "B9.1",
+    "vx_sens_down": "B9.0",
+    "yaw_sens_down": "B8.6",
+    "yaw_sens_up": "B8.7",
+    "jump": "B8.0",
+    "stop": "B8.1"
+  },
+  "settings": {
+    "vx_gain": 1.5,
+    "yaw_gain": 1.5,
+    "jump_power": 0.62
+  }
+}

@@ -1,0 +1,19 @@
+# requirements.txt — Robot8 (Python 3.11.9, Windows/Linux)
+# Cac phien ban da chay on dinh (kiem tra tren may train goc):
+mujoco==3.2.7
+gymnasium==1.4.0
+stable-baselines3==2.9.2
+torch==2.15.0+cpu
+numpy==2.4.6
+cloudpickle==3.1.3
+
+# Tuy chon cho test Python<->C++ (host compile):
+ziglang==0.17.1
+#   (khong bat buoc — neu khong co zig, export_to_esp32.py & test_ctrl_port.py van chay,
+#    chi bo qua phan verify C++ va dung fallback float32 numpy)
+
+# Ghi chu:
+# - Khong can scipy cho pipeline hien tai.
+# - torch: ban CPU la du (train PPO MLP 128-128 rat nhe). Neu co GPU co the cai torch CUDA.
+# - SDK ESP32 cho firmware: arduino-cli + core esp32:esp32 3.3.12 (xem docs/05).
+# - Thu vien Arduino: FastAccelStepper (cai trong Arduino IDE Library Manager).

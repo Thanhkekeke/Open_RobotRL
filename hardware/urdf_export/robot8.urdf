@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="robot8">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.0024236 0.0005714 0.0035532" rpy="0 0 0" />
+      <mass value="0.5" />
+      <inertia ixx="0.00033298" ixy="9.5562E-06" ixz="1.2879E-08" iyy="0.00047601" iyz="1.1285E-06" izz="0.00026246" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="upper_hip_R" type="revolute">
+    <origin xyz="-0.070678 -0.032993 -0.056958" rpy="3.1416 0 2.5655" />
+    <parent link="base_link" />
+    <child link="upper_link_R" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.4203" upper="0.9758" effort="0" velocity="0" />
+    <mimic joint="hip_R" multiplier="-1.234372" offset="0" />
+  </joint>
+  <link name="lower_thigh_L">
+    <inertial>
+      <origin xyz="0.027001 0.0046016 0.0094934" rpy="0 0 0" />
+      <mass value="0.03" />
+      <inertia ixx="6.6794E-06" ixy="-2.2606E-06" ixz="1.2883E-07" iyy="5.281E-05" iyz="2.1956E-08" izz="5.8839E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/lower_thigh_L.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/lower_thigh_L.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="hip_L" type="revolute">
+    <origin xyz="0.0013196 -0.00099516 0.062842" rpy="0 0 2.7991" />
+    <parent link="base_link" />
+    <child link="lower_thigh_L" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.7500" upper="0.3000" effort="0" velocity="0" />
+  </joint>
+  <link name="shin_L">
+    <inertial>
+      <origin xyz="6.2483E-06 -0.071875 0.0045125" rpy="0 0 0" />
+      <mass value="0.304" />
+      <inertia ixx="0.00036763" ixy="-1.2319E-08" ixz="1.7996E-09" iyy="8.7836E-05" iyz="3.7169E-05" izz="0.00038285" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/shin_L.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/shin_L.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knee_L" type="revolute">
+    <origin xyz="0.099994 0 0.0045043" rpy="0 0 -0.77249" />
+    <parent link="lower_thigh_L" />
+    <child link="shin_L" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.2759" upper="0.5404" effort="0" velocity="0" />
+    <mimic joint="hip_L" multiplier="1.634583" offset="0" />
+  </joint>
+  <link name="wheel_L">
+    <inertial>
+      <origin xyz="-2.3764E-09 -1.2467E-08 0.017342" rpy="0 0 0" />
+      <mass value="0.044" />
+      <inertia ixx="0.00010075" ixy="-1.9213E-12" ixz="5.0704E-12" iyy="9.9913E-05" iyz="1.7857E-11" izz="0.00017113" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/wheel_L.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/wheel_L.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_L_j" type="continuous">
+    <origin xyz="0 -0.089996 0.016996" rpy="0 0 -2.0266" />
+    <parent link="shin_L" />
+    <child link="wheel_L" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="upper_link_L">
+    <inertial>
+      <origin xyz="0.038719 1.4905E-14 0.0076584" rpy="0 0 0" />
+      <mass value="0.03" />
+      <inertia ixx="7.9461E-07" ixy="-4.6587E-21" ixz="-1.6008E-07" iyy="1.3748E-05" iyz="-2.7401E-22" izz="1.422E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/upper_link_L.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/upper_link_L.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="upper_hip_L" type="revolute">
+    <origin xyz="-0.070678 -0.032993 0.064342" rpy="0 0 2.5655" />
+    <parent link="base_link" />
+    <child link="upper_link_L" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.9757" upper="0.4203" effort="0" velocity="0" />
+    <mimic joint="hip_L" multiplier="1.234218" offset="0" />
+  </joint>
+  <link name="lower_thigh_R">
+    <inertial>
+      <origin xyz="0.027001 0.0046016 -0.0094934" rpy="0 0 0" />
+      <mass value="0.03" />
+      <inertia ixx="6.6794E-06" ixy="-2.2606E-06" ixz="-1.2883E-07" iyy="5.281E-05" iyz="-2.1956E-08" izz="5.8839E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/lower_thigh_R.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/lower_thigh_R.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="hip_R" type="revolute">
+    <origin xyz="0.0013196 -0.00099516 -0.055458" rpy="0 0 2.7991" />
+    <parent link="base_link" />
+    <child link="lower_thigh_R" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.7500" upper="0.3000" effort="0" velocity="0" />
+  </joint>
+  <link name="shin_R">
+    <inertial>
+      <origin xyz="6.2483E-06 -0.071875 0.0045125" rpy="0 0 0" />
+      <mass value="0.304" />
+      <inertia ixx="0.00036763" ixy="-1.232E-08" ixz="1.7984E-09" iyy="8.7836E-05" iyz="3.7169E-05" izz="0.00038285" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/shin_R.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/shin_R.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knee_R" type="revolute">
+    <origin xyz="0.1 0 -0.0045043" rpy="3.1416 0 2.3691" />
+    <parent link="lower_thigh_R" />
+    <child link="shin_R" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-0.5404" upper="1.2761" effort="0" velocity="0" />
+    <mimic joint="hip_R" multiplier="-1.634745" offset="0" />
+  </joint>
+  <link name="wheel_R">
+    <inertial>
+      <origin xyz="-2.3765E-09 -1.2468E-08 0.017342" rpy="0 0 0" />
+      <mass value="0.044" />
+      <inertia ixx="0.00010075" ixy="-1.9213E-12" ixz="5.0704E-12" iyy="9.9913E-05" iyz="1.7857E-11" izz="0.00017113" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/wheel_R.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/wheel_R.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_R_j" type="continuous">
+    <origin xyz="0 -0.089996 0.016996" rpy="0 0 -1.115" />
+    <parent link="shin_R" />
+    <child link="wheel_R" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="upper_link_R">
+    <inertial>
+      <origin xyz="-0.0024236 0.0005714 0.0035532" rpy="0 0 0" />
+      <mass value="0.03" />
+      <inertia ixx="0.00033298" ixy="9.5562E-06" ixz="1.2879E-08" iyy="0.00047601" iyz="1.1285E-06" izz="0.00026246" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/upper_link_R.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot8/meshes/upper_link_R.STL" />
+      </geometry>
+    </collision>
+  </link>
+</robot>
